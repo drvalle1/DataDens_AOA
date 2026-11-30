@@ -9,7 +9,7 @@ for (j in 1:length(npar)){
   xmat.train=matrix(rnorm(nobs*npar[j]),nobs,npar[j])
   xmat.pred=matrix(rnorm(nobs*npar[j]),nobs,npar[j])
 
-  #change 10 observations in xmat.pred to be an outlier
+  #change 2 observations in xmat.pred to be outliers
   xmat.pred[1:2,]=0
   xmat.pred[1:2,npar[j]]=5
 

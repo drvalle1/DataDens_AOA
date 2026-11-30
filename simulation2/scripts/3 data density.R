@@ -21,13 +21,14 @@ for (j in 1:length(npar)){
   rango=range(dat$prob)
   train=dat[dat$train==1,]
   pred=dat[dat$train==0,]
+  print(range(pred$prob))
   plot1 <- ggplot() +
     geom_histogram(data=pred[-c(1:2),],
                    aes(x=prob),binwidth=0.01, 
                    fill="#69b3a2", color="#e9ecef", alpha=0.9) +
     theme_ipsum() +
     ggtitle(npar[j])+
-    xlim(c(0,0.4))+
+    xlim(c(0,0.35))+
     ylab('')+xlab('')+
     geom_vline(xintercept = pred$prob[1:2], linetype="solid", 
                color = "red")+

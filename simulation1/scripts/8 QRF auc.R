@@ -1,0 +1,29 @@
+rm(list=ls())
+library('ggplot2')
+
+#get auxiliary functions
+setwd('/Volumes/drvalle/DataDens_AOA/scripts aux')
+source('auc_calc.R')
+
+#get data
+setwd('/Volumes/drvalle/DataDens_AOA/simulation1/results tables')
+pred=read.csv('5 QRF pred data.csv')
+pred$outlier=0
+  
+#define true outlier class  
+cond=(pred$x > 5 & pred$x < 9.5) | pred$x>10.5
+pred$outlier[cond]=1      
+
+#calculate sensitivity and specificity for each boot.width value
+pred$criterion=pred$qrf.interv
+res=sens_spec(pred)
+res=rbind(c(1,0),res)
+
+#visualize results
+tmp=1-res[,'spec']
+plot(tmp,res[,'sens'],type='l')
+
+#calculate AUC
+auc1=auc(sens=res[,'sens'],
+         fpr=1-res[,'spec'])
+auc1

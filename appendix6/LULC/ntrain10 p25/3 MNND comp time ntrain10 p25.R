@@ -43,14 +43,17 @@ for (i in 1:nlulc){
   }
   dat=read.csv(nome)
   
-  #fit model 1
+  #prepare training data
   cond=dat$train==1
   tmp=dat[cond,]
+  
+  #increase training data by 10x
   dat1=rbind(tmp,tmp,tmp,tmp,
              tmp,tmp,tmp,tmp,
              tmp,tmp)
   dat2=cbind(dat1[,nomes.cov],xmat.rnd[1:nrow(dat1),])
 
+  #evaluate time for prediction datasets of different sizes
   res=data.frame(sample.size=sample.size,time=NA)
   for (j in 1:nsample.size){
     ind=sample(1:nrow(pred.data),size=sample.size[j],replace=T)
@@ -60,8 +63,6 @@ for (i in 1:nlulc){
     tic()
     nn_result=nn2(data=dat2,query=pred.data1,k=1)
     dist1=as.vector(nn_result$nn.dists)
-#    length(dist1)
-#    dim(pred.data1)
     tmp=toc(quiet=T)
     res$time[j]=tmp$toc-tmp$tic #results in seconds
   }

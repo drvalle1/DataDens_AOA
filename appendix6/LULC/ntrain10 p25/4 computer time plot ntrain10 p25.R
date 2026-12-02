@@ -2,8 +2,7 @@ rm(list=ls())
 library('ggplot2')
 
 #get data
-setwd('U:/DataDens_AOA/appendix6/LULC/ntrain10 p25')
-#setwd('/Volumes/drvalle/DataDens_AOA/appendix6/LULC/ntrain10 p25')
+setwd('/Volumes/drvalle/DataDens_AOA/appendix6/LULC/ntrain10 p25')
 mnnd=read.csv('3 MNND comp time ntrain10 p25.csv')
 mnnd$approach='MNND'
 rf1=read.csv('2 rf_model_X comp time ntrain10 p25.csv')
@@ -32,7 +31,6 @@ plot1=ggplot()+
 plot1
 
 #export graph
-setwd('U:/DataDens_AOA/appendix6/LULC/ntrain10 p25')
-#setwd('/Volumes/drvalle/DataDens_AOA/appendix6/LULC/ntrain10 p25')
+setwd('/Volumes/drvalle/DataDens_AOA/appendix6/LULC/ntrain10 p25')
 ggsave('4 computer time plot ntrain10 p25.png',plot=plot1,
        width=10,height=7,units='cm')

@@ -18,13 +18,11 @@ for (j in 1:length(npar)){
   #get dissimilarity metric for pred data
   res=nn2(data=xmat.train,query=xmat.pred,k=1)  
   di.pred=as.vector(res$nn.dists)
-  plot(1:50,di.pred[1:50],main=npar[j])
-  abline(v=1,col='red')
-  
+
   #plot results
   rango=range(di.pred)
   print(rango)
-  di.pred1=data.frame(di.pred=di.pred[-c(1:2)])  
+  di.pred1=data.frame(di.pred=di.pred[-c(1:2)]) #remove 2 outliers 
   plot1 <- ggplot() +
     geom_histogram(data=di.pred1,
                    aes(x=di.pred),binwidth=0.1, 
@@ -32,6 +30,7 @@ for (j in 1:length(npar)){
     theme_ipsum() +
     ggtitle(npar[j])+
     ylab('')+xlab('')+
+    #show 2 outliers
     geom_vline(xintercept = di.pred[1:2], linetype="solid", 
                color = "red")+
     theme(

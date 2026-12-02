@@ -11,7 +11,7 @@ dat2=read.csv('2 Calc probs.csv')
 
 #get names
 nomes=unique(dat2$tipo)
-#remove no exclusion
+#remove no exclusion scenario
 ind=which(nomes=='no exclusion')
 nomes=nomes[-ind]
 
@@ -39,12 +39,12 @@ for (i in 1:length(nomes)){
   mod=ranger(prob~xnew+ynew,data=pred)
   pred$prob=predict(mod,data=pred)$predictions
   
-  #calculate sensitivity and specificity
+  #calculate sensitivity (aka true positive rate) and specificity (1-false positive rate)
   pred$criterion=1-pred$prob
   res=sens_spec(pred)
   res=rbind(c(1,0),res)
   
-  #plot results
+  #plot ROC
   setwd('/Volumes/drvalle/DataDens_AOA/fire/results plots')
   png(paste0('5 ',nomes[i],'.png'),width=700,height=500)
   par(mar=c(4,5,2,1))

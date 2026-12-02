@@ -1,6 +1,5 @@
 rm(list=ls())
 library('caret')
-#library('nnet')
 library('doParallel')
 set.seed(1)
 
@@ -43,21 +42,19 @@ for (i in 1:nlulc){
   nrow(dat.train)
   dat.train$train='x1'
   
-  #everything else becomes validation data
+  #everything else becomes validation/prediction data
   dat.valid=dat[-ind1,]
   dat.valid$train='x0'
   nrow(dat.valid)
   
-  #calculate ratio
+  #combine datasets
   fim=rbind(dat.valid,dat.train)
   fim$train=as.factor(fim$train)
   
   #standardize covariates
   nomes=c('SR_B2','SR_B3','SR_B4','SR_B5','SR_B6','SR_B7')
   fim[,nomes]=scale(fim[,nomes])
-  #apply(fim[,nomes],2,mean)
-  #apply(fim[,nomes],2,sd)
-  
+
   #fit model
   nn_model <- train(
     train~SR_B2+SR_B3+SR_B4+SR_B5+SR_B6+SR_B7,
@@ -73,7 +70,6 @@ for (i in 1:nlulc){
   
   #get predictions
   dat.valid$prob <- predict(nn_model,newdata=dat.valid,type='prob')[,'x1']
-  #hist(dat.valid$prob)
   boxplot(prob~classe,data=dat.valid,las=2,main=lulc[i])
   
   #store results
@@ -81,7 +77,7 @@ for (i in 1:nlulc){
   tmp$scenario=paste0('no ',lulc[i])
   fim1=rbind(fim1,tmp)
 }
-#size,decay:
+#Best size,decay settings:
 #natural other: 7 , 0.1
 #pasture:       1 , 0.01
 #water:         1 , 0.01

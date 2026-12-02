@@ -38,15 +38,13 @@ for (i in 1:n.scenario){
   print(nomes.scenarios[i])
   print(table(dat[,c('train','strata')]))
   
-  #calculate weights
+  #just keep relevant variables
   dat.tmp=dat[,c('train',covs)]
   dat.tmp$train=as.factor(dat.tmp$train)
   
   #standardize covariates
   dat.tmp[,covs]=scale(dat.tmp[,covs])
-  #apply(fim[,nomes],2,mean)
-  #apply(fim[,nomes],2,sd)
-  
+
   #fit model
   knn.pred=train(train~SR_B2+SR_B3+SR_B4+SR_B5+SR_B6+SR_B7,
                  data=dat.tmp,
@@ -71,7 +69,7 @@ for (i in 1:n.scenario){
 stopCluster(cl)
 registerDoSEQ()
 
-#k:
+#Best k for each scenario:
 #no unb_1x forest: 100
 #no ag: 100
 #no g1x: 100

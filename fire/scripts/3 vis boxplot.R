@@ -28,9 +28,7 @@ for (i in 1:nscenarios){
     xlab('')+
     ylab('')+
     guides(fill=guide_legend(title="Water"))+
-    #  geom_hline(yintercept=thresh, linetype="dashed", color = "black")+
     geom_hline(yintercept=thresh, linetype="dashed", color = "red")+
-    #ggtitle('No water')+
     ylim(c(0,0.21))+
     theme(axis.text = element_text(size = 14))
   plot1

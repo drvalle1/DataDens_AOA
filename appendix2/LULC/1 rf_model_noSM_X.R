@@ -18,6 +18,7 @@ colnames(pred.data)[ind]='LAT'
 lulc=c('all','natural_other','pasture','water')
 nlulc=length(lulc)
 
+#names of predictor variables
 nomes.cov=paste0('SR_B',2:7)
 for (i in 1:nlulc){
   print(i)
@@ -31,11 +32,11 @@ for (i in 1:nlulc){
   setwd('/Volumes/drvalle/DataDens_AOA/LULC/results tables')
   dat=read.csv(nome)
 
-  #fit model 1
+  #fit model
   dat1=dat[,c('train',nomes.cov)]
   mod1=ranger(train~.,data=dat1)
   
-  #make predictions for model 1
+  #make predictions
   pred.data$pred.prob1=predict(mod1,data=pred.data)$predictions
   
   #export results

@@ -15,7 +15,7 @@ ggplot()+
 nomes.scenarios=c('no unb_1x forest',
                   'no ag','no g1x','no exclusion')
 n.scenario=length(nomes.scenarios)
-covs=paste0('SR_B',2:7)
+covs=paste0('SR_B',2:7) #name of predictor variables
 
 #fit models for each scenario
 fim=numeric()
@@ -30,7 +30,7 @@ for (j in 1:n.scenario){
   print(nomes.scenarios[j])
   print(table(dat[,c('train','strata')]))
   
-  #calculate weights
+  #only keep what I will need
   dat.tmp=dat[,c('train',covs)]
 
   #fit model and make predictions

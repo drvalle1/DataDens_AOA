@@ -42,24 +42,29 @@ for (i in 1:nlulc){
   }
   dat=read.csv(nome)
 
-  #prepare data
+  #prepare training data
   dat1=dat[,c('train',nomes.cov)]
   cond=dat1$train==1
   tmp=dat1[cond,]
+  
+  #increase training data by 10 fold
   dat.train=rbind(tmp,tmp,tmp,tmp,
                   tmp,tmp,tmp,tmp,
                   tmp,tmp)
   dat.not.train=dat1[!cond,]
+  
+  #combine data and fit model
   dat1=rbind(dat.train,dat.not.train)
   dat2=cbind(dat1,xmat.rnd[1:nrow(dat1),])
   mod1=glm(train~.,data=dat2)
   
+  #evaluate time for prediction datasets of different sizes
   res=data.frame(sample.size=sample.size,time=NA)
   for (j in 1:nsample.size){
     ind=sample(1:nrow(pred.data),size=sample.size[j],replace=T)
     pred.data1=cbind(pred.data[ind,nomes.cov],xmat.rnd[ind,])
 
-    #make predictions
+    #make predictions and time results
     tic()
     pred.data1$pred.prob1=predict(mod1,newdata=pred.data1)
     tmp=toc(quiet=T)

@@ -26,8 +26,8 @@ for (i in 1:nlulc){
   if (lulc[i]=='all') nome=gsub('no_','',nome)
   out1=read.csv(nome)
   
-  #create binary
-  thresh=0.09091*0.3 #beta=0.1
+  #create binary variable
+  thresh=0.09091*0.3 
   out1$binary=out1$pred.prob1>thresh
   mean(out1$binary) #95%
   
@@ -35,7 +35,7 @@ for (i in 1:nlulc){
   fim=merge(pred[,c('LON','LAT','pred')],out1,all=T); dim(pred); dim(fim)
   aggregate(!binary~pred,data=fim,mean)
   
-  #get outliers
+  #change from FALSE no non-AOA
   cond=fim$binary=='FALSE'
   fim$pred[cond]='non-AOA'
   

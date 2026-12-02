@@ -30,7 +30,7 @@ for (i in 1:length(nomes)){
     pred$outlier[cond]=1      
   }
   
-  #calculate sensitivity and specificity
+  #calculate sensitivity (true positive rate) and specificity (1-false positive rate)
   pred$criterion=pred$nndist
   res=sens_spec(pred)
   res=rbind(c(1,0),res)

@@ -15,6 +15,8 @@ ggplot()+
 nomes.scenarios=c('no unb_1x forest',
                   'no ag','no g1x','no exclusion')
 n.scenario=length(nomes.scenarios)
+
+#names of predictor variables
 covs=paste0('SR_B',2:7)
 
 #fit models for each scenario

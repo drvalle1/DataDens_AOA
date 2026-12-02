@@ -28,7 +28,7 @@ dat.chm=read.csv('TAN m99b.csv')
 setwd('/Volumes/drvalle/DataDens_AOA/fire/results tables')
 dat2=read.csv('2 Calc probs.csv')
 
-#subset only outliers
+#calculate threshold
 thresh=0.1*180/4586
 
 #scenarios
@@ -45,9 +45,7 @@ for (i in 1:nscenarios){
   #smooth probabilities
   mod=ranger(prob~xnew+ynew,data=dat.out1)
   dat.out1$prob.sm=predict(mod,data=dat.out1)$predictions
-  #plot(prob.sm~prob,data=dat.out1)
   dat.out1$out=dat.out1$prob.sm<thresh
-  #dat.out1$out=dat.out1$prob<thresh
   cond=dat.out1$out==1
   dat.out2=dat.out1[cond,]
   dat.out2$out=as.factor(1)

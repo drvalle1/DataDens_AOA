@@ -23,9 +23,11 @@ ggplot()+
 nomes.scenarios=c('no unb_1x forest',
                   'no ag','no g1x','no exclusion')
 n.scenario=length(nomes.scenarios)
+
+#names of predictor variables
 covs=paste0('SR_B',2:7)
 
-#fit models for each scenario
+#stuff to choose hyper parameters
 fim=numeric()
 train_control <- trainControl(
   method = "cv",
@@ -47,15 +49,13 @@ for (i in 1:n.scenario){
   print(nomes.scenarios[i])
   print(table(dat[,c('train','strata')]))
   
-  #calculate weights
+  #just keep relevant variables
   dat.tmp=dat[,c('train',covs)]
   dat.tmp$train=ifelse(dat.tmp$train==1,'x1','x0')
 
   #standardize covariates
   dat.tmp[,covs]=scale(dat.tmp[,covs])
-  #apply(fim[,nomes],2,mean)
-  #apply(fim[,nomes],2,sd)
-  
+
   #fit model
   nn_model <- train(
     train~SR_B2+SR_B3+SR_B4+SR_B5+SR_B6+SR_B7,
@@ -71,15 +71,13 @@ for (i in 1:n.scenario){
   
   #get predictions
   dat.tmp$prob <- predict(nn_model,newdata=dat.tmp,type='prob')[,'x1']
-  #hist(dat.tmp$prob)
-  #boxplot(prob~classe,data=dat.tmp,las=2,main=nomes.scenarios[i])
-  
+
   #store results
   dat.tmp$tipo=nomes.scenarios[i]
   dat.tmp$strata=dat$strata
   fim=rbind(fim,dat.tmp)
 }
-#size,decay:
+#Best size,decay settings:
 #no unb_1x forest: 4 , 0.01
 #no ag:            1 , 0.1
 #no g1x:           1 , 0.1

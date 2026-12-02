@@ -16,7 +16,7 @@ rio1=sf::read_sf('rio_tanguro_dissp.shp')
 plots2=st_transform(plots1,crs=31982)
 rio2=st_transform(rio1,crs=31982)
 
-#get text for graph
+#get coordinates for where to place text in graph
 coord.text=read.csv('coord text.csv')
 cond=coord.text$tipo=='Agric.'
 coord.text$tipo[cond]='Crops'
@@ -28,16 +28,14 @@ dat.chm=read.csv('TAN m99b.csv')
 setwd('/Volumes/drvalle/DataDens_AOA/fire/results tables')
 dat2=read.csv('2 Calc probs.csv')
 
-#subset only outliers
+#define possible beta values for threshold
 betas=c(0.1,0.2,0.3,0.4)
 nbetas=length(betas)
 
 for (j in 1:nbetas){
+  #calculate threshold
   thresh=betas[j]*180/4586
-  # cond=dat2$prob<thresh
-  # dat.out=dat2[cond,]
-  # dat.out$out=as.factor(1)
-  
+
   #scenarios
   scenarios=sort(unique(dat2$tipo))
   nscenarios=length(scenarios)
@@ -52,9 +50,7 @@ for (j in 1:nbetas){
     #smooth probabilities
     mod=ranger(prob~xnew+ynew,data=dat.out1)
     dat.out1$prob.sm=predict(mod,data=dat.out1)$predictions
-    #plot(prob.sm~prob,data=dat.out1)
     dat.out1$out=dat.out1$prob.sm<thresh
-    #dat.out1$out=dat.out1$prob<thresh
     cond=dat.out1$out==1
     dat.out2=dat.out1[cond,]
     dat.out2$out=as.factor(1)

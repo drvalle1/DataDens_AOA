@@ -15,8 +15,8 @@ for (i in 2:nlulc){
   dat=read.csv(nome1)
 
   #threshold
-  thresh=0.4602
-  thresh1=0.3*0.4602
+  ratio=0.4602
+  thresh1=0.3*ratio
 
   #proportion of observations that
   #a. belong to the removed class

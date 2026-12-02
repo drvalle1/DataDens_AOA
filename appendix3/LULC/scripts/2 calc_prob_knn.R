@@ -34,21 +34,19 @@ for (i in 1:nlulc){
   nrow(dat.train)
   dat.train$train=1
   
-  #everything else becomes validation data
+  #everything else becomes validation/prediction data
   dat.valid=dat[-ind1,]
   dat.valid$train=0
   nrow(dat.valid)
   
-  #calculate ratio
+  #combinate these datasets
   fim=rbind(dat.valid,dat.train)
   fim$train=as.factor(fim$train)
   
   #standardize covariates
   nomes=c('SR_B2','SR_B3','SR_B4','SR_B5','SR_B6','SR_B7')
   fim[,nomes]=scale(fim[,nomes])
-  #apply(fim[,nomes],2,mean)
-  #apply(fim[,nomes],2,sd)
-  
+
   #fit model
   knn.pred=train(train~SR_B2+SR_B3+SR_B4+SR_B5+SR_B6+SR_B7,
                      data=fim,
@@ -68,7 +66,7 @@ for (i in 1:nlulc){
 stopCluster(cl)
 registerDoSEQ()
 
-#k:
+#Best k setting:
 #natural other: 20
 #pasture: 5
 #water: 5

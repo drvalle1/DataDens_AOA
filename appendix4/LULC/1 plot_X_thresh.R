@@ -16,6 +16,8 @@ colnames(pred)[ind]='LAT'
 #LULC
 lulc=c('all','pasture','water','natural_other')
 nlulc=length(lulc)
+
+#possible beta values for threshold
 betas=c(0.1,0.2,0.3,0.4)
 nbetas=length(betas)
 
@@ -29,8 +31,8 @@ for(j in 1:nbetas){
     if (lulc[i]=='all') nome=gsub('no_','',nome)
     out1=read.csv(nome)
     
-    #create binary
-    thresh=0.09091*betas[j] #beta=0.1
+    #define threshold and create binary variable
+    thresh=0.09091*betas[j] 
     out1$binary=out1$pred.prob2>thresh
     mean(out1$binary) #95%
     
@@ -38,7 +40,7 @@ for(j in 1:nbetas){
     fim=merge(pred[,c('LON','LAT','pred')],out1,all=T); dim(pred); dim(fim)
     aggregate(!binary~pred,data=fim,mean)
     
-    #get outliers
+    #change binary from FALSE to non-AOA
     cond=fim$binary=='FALSE'
     fim$pred[cond]='non-AOA'
     

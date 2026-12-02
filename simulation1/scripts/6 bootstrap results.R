@@ -24,7 +24,7 @@ for (i in 1:nboot){
   z[,i]=tmp
 }
   
-#summarize bootstrap results
+#summarize bootstrap results by calculating the 80% interval width
 z1=apply(z,1,quantile,c(0.1,0.9))
 dat.pred$boot.width=z1[2,]-z1[1,]
   

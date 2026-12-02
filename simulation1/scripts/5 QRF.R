@@ -13,7 +13,7 @@ ntrain=nrow(dat.train)
 #fit quantile random forest
 mod=ranger(y~x,data=dat.train,quantreg=T)
   
-#make predictions
+#calculate 80% interval width
 z=predict(mod,data=dat.pred,type='quantiles')$predictions
 dat.pred$qrf.interv=z[,'quantile= 0.9']-z[,'quantile= 0.1']
 

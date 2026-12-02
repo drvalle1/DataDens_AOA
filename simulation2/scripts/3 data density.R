@@ -23,13 +23,14 @@ for (j in 1:length(npar)){
   pred=dat[dat$train==0,]
   print(range(pred$prob))
   plot1 <- ggplot() +
-    geom_histogram(data=pred[-c(1:2),],
+    geom_histogram(data=pred[-c(1:2),], #without two outliers
                    aes(x=prob),binwidth=0.01, 
                    fill="#69b3a2", color="#e9ecef", alpha=0.9) +
     theme_ipsum() +
     ggtitle(npar[j])+
     xlim(c(0,0.35))+
     ylab('')+xlab('')+
+    #show 2 outliers
     geom_vline(xintercept = pred$prob[1:2], linetype="solid", 
                color = "red")+
     theme(panel.background = element_rect(fill = "white", color = NA),

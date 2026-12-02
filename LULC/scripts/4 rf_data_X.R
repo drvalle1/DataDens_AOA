@@ -22,12 +22,13 @@ coord=read.csv('sample_points.csv')
 df$LAT=coord$latitude
 df$LON=coord$longitude
 
-#split training without target LULC and validation data
+#do analysis for each scenario
 table(dat$classe)
 classes=c('all','natural.other','pasture','water')
 classes1=gsub('\\.','_',classes)
 nclasses=length(classes)
 for (i in 1:nclasses){
+  #split training without target LULC and validation data
   if (classes[i]=='all'){
     ind1=sample(1:nrow(dat),size=2000)
   }
@@ -40,7 +41,7 @@ for (i in 1:nclasses){
   dat.train$train=1
   table(dat.train$classe)
 
-  #calculate outlier score
+  #just keep the information that I will need
   nomes=c('LON','LAT',"SR_B2","SR_B3","SR_B4","SR_B5","SR_B6","SR_B7",'train')
   fim=rbind(dat.train[,nomes],df[,nomes])
 

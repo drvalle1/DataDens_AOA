@@ -42,26 +42,29 @@ for (i in 1:nlulc){
   }
   dat=read.csv(nome)
 
-  #prepare data
+  #prepare training data
   dat1=dat[,c('train',nomes.cov)]
   cond=dat1$train==1
   tmp=dat1[cond,]
+  
+  #increase training data by 10x
   dat.train=rbind(tmp,tmp,tmp,tmp,
                   tmp,tmp,tmp,tmp,
                   tmp,tmp)
   dat.not.train=dat1[!cond,]
+  
+  #combine data and fit model
   dat1=rbind(dat.train,dat.not.train)
   dat2=cbind(dat1,xmat.rnd[1:nrow(dat1),])
-  
-  #fit model 1
   mod1=ranger(train~.,data=dat2)
   
+  #evaluate time for prediction datasets of different sizes
   res=data.frame(sample.size=sample.size,time=NA)
   for (j in 1:nsample.size){
     ind=sample(1:nrow(pred.data),size=sample.size[j],replace=T)
     pred.data1=cbind(pred.data[ind,],xmat.rnd[ind,])
 
-    #make predictions for model 1
+    #make predictions for mod1
     tic()
     pred.data1$pred.prob1=predict(mod1,data=pred.data1)$predictions
     tmp=toc(quiet=T)

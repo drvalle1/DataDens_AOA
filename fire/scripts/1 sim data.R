@@ -33,7 +33,7 @@ nomes.scenarios=c('no unb_1x forest','no ag',
 #run simulations
 setwd('/Volumes/drvalle/DataDens_AOA/fire/results tables')
 for (j in 1:nscenario){
-  #select X random locations within each strata
+  #select n.sample random locations within each strata
   strata1=scenarios[[j]]
   nstrata=length(strata1)
   ind1=numeric()

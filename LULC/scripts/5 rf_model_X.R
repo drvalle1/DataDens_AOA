@@ -19,7 +19,7 @@ lulc=c('all','natural_other','pasture','water')
 nlulc=length(lulc)
 
 setwd('/Volumes/drvalle/DataDens_AOA/LULC/results tables')
-nomes.cov=paste0('SR_B',2:7)
+nomes.cov=paste0('SR_B',2:7) #predictor variables
 for (i in 1:nlulc){
   print(i)
   #get data
@@ -31,14 +31,14 @@ for (i in 1:nlulc){
   }
   dat=read.csv(nome)
 
-  #fit model 1
+  #fit model
   dat1=dat[,c('train',nomes.cov)]
   mod1=ranger(train~.,data=dat1)
   
-  #make predictions for model 1
+  #make predictions
   pred.data$pred.prob1=predict(mod1,data=pred.data)$predictions
   
-  #fit model 2
+  #spatially smooth the results
   mod2=ranger(pred.prob1~LON+LAT,data=pred.data)
   pred.data$pred.prob2=predict(mod2,data=pred.data)$predictions
   

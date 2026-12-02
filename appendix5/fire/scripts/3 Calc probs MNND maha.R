@@ -15,6 +15,8 @@ ggplot()+
 nomes.scenarios=c('no unb_1x forest',
                   'no ag','no g1x','no exclusion')
 n.scenario=length(nomes.scenarios)
+
+#names of predictor variables
 covs=paste0('SR_B',2:7)
 ncov=length(covs)
 
@@ -37,13 +39,14 @@ for (j in 1:n.scenario){
   dat.train=dat[cond,covs]
   dat.valid=dat[!cond,covs]
 
-  #calculate stuff for mahalanobis distance
+  #calculate stuff for mahalanobis distance and
+  #whiten the predictor variables
   R=chol(var(dat.train))
   Wt <- backsolve(R, diag(ncov))
   dat.train.w=data.matrix(dat.train)%*%Wt
   dat.valid.w=data.matrix(dat.valid)%*%Wt
   
-  #fit model and make predictions
+  #calculate MNND Mahal. metric
   res=nn2(data=dat.train.w,query=dat.valid.w,k=1)
   dat.valid$nndist=as.vector(res$nn.dists)
   dat.valid$tipo=nomes.scenarios[j]

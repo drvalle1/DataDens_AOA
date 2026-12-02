@@ -5,12 +5,12 @@ library('e1071')
 library('GPfit')
 set.seed(1)
 
-#simulate data
+#simulate predictor variable and mean
 n=2000
 x=seq(from=4,to=4*pi,length.out=n)
 media=sin(x)
 
-#change media right tail
+#simulate and visualize response variable
 y=rnorm(n,media,sd=0.2)
 plot(x,y)
 abline(v=c(5,9.5),col='red')

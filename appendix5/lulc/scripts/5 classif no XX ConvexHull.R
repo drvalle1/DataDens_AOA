@@ -19,6 +19,7 @@ ncovs=length(nomes.cov)
 
 for (i in 1:nlulc){
   if (lulc[i]=='all'){
+    #split training and validation data
     ind1=sample(1:nrow(dat),size=2000)
   }
   if (lulc[i]!='all'){
@@ -51,6 +52,7 @@ for (i in 1:nlulc){
       fim=cbind(fim,test>0) #true if inside
     }
   }
+  #summarize by calculating average of convex hull membership variable
   dat.valid$outside=1-apply(fim,1,mean)
   dat.valid$classe=dat$classe[-ind1]
     

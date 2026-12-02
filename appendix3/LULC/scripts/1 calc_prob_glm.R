@@ -29,7 +29,7 @@ for (i in 1:nlulc){
   dat.valid$train=0
   nrow(dat.valid)
   
-  #calculate ratio
+  #combine training and validation data
   fim=rbind(dat.valid,dat.train)
 
   #fit model

@@ -16,6 +16,8 @@ ggplot()+
 nomes.scenarios=c('no unb_1x forest',
                   'no ag','no g1x','no exclusion')
 n.scenario=length(nomes.scenarios)
+
+#names of predictor variables
 covs=paste0('SR_B',2:7)
 ncovs=length(covs)
 
@@ -56,6 +58,7 @@ for (j in 1:n.scenario){
       fim=cbind(fim,test>0) #true if inside
     }
   }
+  #summarize by calculating mean of convex hull membership
   dat.valid$outside=1-apply(fim,1,mean)
   dat.valid$tipo=nomes.scenarios[j]
   

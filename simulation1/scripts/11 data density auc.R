@@ -15,12 +15,12 @@ pred$outlier=0
 cond=(pred$x > 5 & pred$x < 9.5) | pred$x>10.5
 pred$outlier[cond]=1      
 
-#calculate sensitivity and specificity for each boot.width value
+#calculate sensitivity (true positive rate) and specificity (1-false positive rate)
 pred$criterion=1-pred$prob
 res=sens_spec(pred)
 res=rbind(c(1,0),res)
 
-#visualize results
+#visualize ROC
 tmp=1-res[,'spec']
 plot(tmp,res[,'sens'],type='l')
 

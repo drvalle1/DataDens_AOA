@@ -37,7 +37,7 @@ for (i in 1:length(nomes.met)){
       pred1$outlier[cond]=1      
     }
     
-    #calculate sensitivity and specificity
+    #calculate sensitivity (true positive rate) and specificity (1-false positive rate)
     pred1$criterion=1-pred1$prob
     res=sens_spec(pred1)
     res=rbind(c(1,0),res)

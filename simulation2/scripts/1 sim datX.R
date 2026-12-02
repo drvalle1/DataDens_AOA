@@ -5,7 +5,7 @@ setwd('/Volumes/drvalle/DataDens_AOA/simulation2/results tables')
 nobs=1000
 npar=seq(from=10,to=50,by=20)
 for (j in 1:length(npar)){
-  #create data
+  #create design matrices
   xmat.train=matrix(rnorm(nobs*npar[j]),nobs,npar[j])
   xmat.pred=matrix(rnorm(nobs*npar[j]),nobs,npar[j])
 
@@ -13,7 +13,7 @@ for (j in 1:length(npar)){
   xmat.pred[1:2,]=0
   xmat.pred[1:2,npar[j]]=5
 
-  #make pretty
+  #add training column
   xmat.train1=cbind(xmat.train,1)
   xmat.pred1=cbind(xmat.pred,0)
   colnames(xmat.train1)=colnames(xmat.pred1)=c(paste0('cov',1:npar[j]),'train')

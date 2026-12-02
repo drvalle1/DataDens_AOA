@@ -30,7 +30,7 @@ for (i in 1:n.scenario){
   print(nomes.scenarios[i])
   print(table(dat[,c('train','strata')]))
   
-  #calculate weights
+  #just keep relevant variables
   dat.tmp=dat[,c('train',covs)]
   
   #ensure response is factor

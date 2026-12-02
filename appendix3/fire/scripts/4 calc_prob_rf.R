@@ -23,6 +23,8 @@ ggplot()+
 nomes.scenarios=c('no unb_1x forest',
                   'no ag','no g1x','no exclusion')
 n.scenario=length(nomes.scenarios)
+
+#names of predictor variables
 covs=paste0('SR_B',2:7)
 
 #fit models for each scenario
@@ -31,10 +33,6 @@ train_control <- trainControl(
   method = "cv",
   number = 10
 )
-#grid <- expand.grid(
-#  mtry = seq(from=2,to=10,by=2),      # limit here
-#  splitrule = 'gini',
-#  min.node.size=c(1,5,10,15,20))
 
 for (i in 1:n.scenario){
   #get data
@@ -45,14 +43,12 @@ for (i in 1:n.scenario){
   print(nomes.scenarios[i])
   print(table(dat[,c('train','strata')]))
   
-  #calculate weights
+  #just keep relevant variables
   dat.tmp=dat[,c('train',covs)]
 
   #standardize covariates
   dat.tmp[,covs]=scale(dat.tmp[,covs])
-  #apply(fim[,nomes],2,mean)
-  #apply(fim[,nomes],2,sd)
-  
+
   #fit model
   rf_model <- train(
     train~SR_B2+SR_B3+SR_B4+SR_B5+SR_B6+SR_B7,
@@ -68,15 +64,14 @@ for (i in 1:n.scenario){
   dat.tmp$prob <- predict(rf_model,newdata=dat.tmp)
   dat.tmp$tipo=nomes.scenarios[i]
   dat.tmp$strata=dat$strata
-  #hist(dat.valid$prob)
-  
+
   #store results
   fim=rbind(fim,dat.tmp)
 }
 stopCluster(cl)
 registerDoSEQ()
 
-#mtry,splitrule,min.node.size:
+#Best mtry,splitrule,min.node.size settings:
 #no unb_1x forest: 2,extratrees,5
 #no ag:            2,extratrees,5
 #no g1x:           2,extratrees,5

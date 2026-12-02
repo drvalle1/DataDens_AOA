@@ -13,14 +13,14 @@ for (i in 1:nlulc){
   if (lulc[i]=='all') nome1=gsub('no ','',nome1)
   no1=read.csv(nome1)
 
-  #combine and replace 'natural.other' by 'other'
+  #combine and replace 'natural.other' by 'nat.(other)'
   fim=no1
   cond=fim$classe=='natural.other'
   fim$classe[cond]='nat.(other)'
 
   #threshold
-  thresh=0.4602
-  thresh1=0.3*0.4602
+  ratio=0.4602
+  thresh1=0.3*ratio
   
   #show results
   plot1=ggplot()+

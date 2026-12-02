@@ -28,10 +28,6 @@ train_control <- trainControl(
   method = "cv",
   number = 10
 )
-#grid <- expand.grid(
-#  mtry = seq(from=2,to=10,by=2),      # limit here
-#  splitrule = 'gini',
-#  min.node.size=c(1,5,10,15,20))
 
 for (i in 1:nlulc){
   #split training (without target LULC class)
@@ -41,21 +37,18 @@ for (i in 1:nlulc){
   nrow(dat.train)
   dat.train$train=1
   
-  #everything else becomes validation data
+  #everything else becomes validation/prediction data
   dat.valid=dat[-ind1,]
   dat.valid$train=0
   nrow(dat.valid)
   
-  #calculate ratio
+  #combine datasets
   fim=rbind(dat.valid,dat.train)
-#  fim$train=as.factor(fim$train)
-  
+
   #standardize covariates
   nomes=c('SR_B2','SR_B3','SR_B4','SR_B5','SR_B6','SR_B7')
   fim[,nomes]=scale(fim[,nomes])
-  #apply(fim[,nomes],2,mean)
-  #apply(fim[,nomes],2,sd)
-  
+
   #fit model
   rf_model <- train(
     train~SR_B2+SR_B3+SR_B4+SR_B5+SR_B6+SR_B7,
@@ -69,8 +62,7 @@ for (i in 1:nlulc){
   
   #get predictions
   dat.valid$prob <- predict(rf_model,newdata=dat.valid)
-  #hist(dat.valid$prob)
-  
+
   #store results
   tmp=dat.valid
   tmp$scenario=paste0('no ',lulc[i])
@@ -79,7 +71,7 @@ for (i in 1:nlulc){
 stopCluster(cl)
 registerDoSEQ()
 
-#mtry,splitrule,min.node.size:
+#Best mtry,splitrule,min.node.size settings:
 #natural other: 4,gini,5
 #pasture:       2,gini,5
 #water:         4,gini,20

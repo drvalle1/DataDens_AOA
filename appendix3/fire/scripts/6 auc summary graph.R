@@ -23,6 +23,8 @@ plot1=ggplot(data=dat1,aes(x=scenario1,y=auc,fill=method))+
   ylab('AUC')+
   ggtitle('Fire experiment case study')
 plot1
+
+#export graph
 setwd('/Volumes/drvalle/DataDens_AOA/appendix3/fire/results plots')
 ggsave('6 auc summary graph.png',plot=plot1,width=10,height=7)
 
